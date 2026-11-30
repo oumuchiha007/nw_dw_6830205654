@@ -5,8 +5,11 @@
 `python -m venv .venv`
 
 ``` python
-python -m venv .venv
+# Run these every time for CODESPACES
+python -m venv .venv # create python env.
+pip install -r requirements.txt # activate python env
 pip install -r requirements.txt
+python scripts/data_extract.py
 
 print('Hello World')
 ```
