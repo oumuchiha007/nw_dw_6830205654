@@ -13,4 +13,7 @@ sources:
       description: บริษัทขนส่ง
     - name: employees
       description: ข้อมูลพนักงาน
-     
+    - name: products
+      description: ข้อมูลสินค้า
+    - name: orders
+      description: ข้อมูลคำสั่งซื้อ
