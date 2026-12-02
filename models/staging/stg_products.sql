@@ -1,21 +1,18 @@
 select
-    id as product_id,
-    split_part(supplier_ids, ';', 1)::BIGINT as supplier_id,
+    id
+        as product_id,
     product_code,
     product_name,
     description,
+    supplier_ids,                         
+    cast(split_part(supplier_ids, ';', 1) as integer) as supplier_id,
     standard_cost,
-    list_price,
+    list_price,                            
     reorder_level,
     target_level,
     quantity_per_unit,
-    discontinued::BOOLEAN as discontinued,
+    cast(discontinued as boolean) as discontinued,
     minimum_reorder_quantity,
-case
-    when category = 'Dairy `dl_northwind`.`products`'
-        then 'Dairy products'
-    else category
-end as category,
+    replace(category, '`dl_northwind`.`products`', 'products') as category,
     attachments
-
 from {{ source('raw', 'products') }}
