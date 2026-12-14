@@ -60,3 +60,4 @@ urllib3==2.8.0
 zipp==4.1.2
 duckdb
 dbt-duckdb
+Streamlit
